@@ -1,190 +1,101 @@
-# CineVault - Netflix-Inspired Movie Organizer & Profile Manager
+<div align="center">
 
-[![Python Version](https://img.shields.io/badge/Python-3.10%2B-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![GUI Framework](https://img.shields.io/badge/GUI-PyQt5-green.svg?logo=qt&logoColor=white)](https://riverbankcomputing.com/software/pyqt/)
-[![Database](https://img.shields.io/badge/Database-SQLite3-lightgrey.svg?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-orange.svg)](#)
-[![Interactive Presentation](https://img.shields.io/badge/Presentation-Live%20Demo-red.svg)](https://abdulqader-alshihabi.github.io/Movie-Organizer-Desktop-App/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+# CineVault — Movie Organizer Desktop App (`Python 3` + `PyQt5` + `SQLite3`) & Interactive Web Showcase
 
-An interactive desktop movie catalog and collection organizer featuring a Netflix-inspired dark aesthetic, multi-profile management, flexible authentication, and fluid card animations.
+**Multi-Profile Desktop Cinema Organizer Featuring Anti-Jitter Qt Avatar Animations, Dynamic QSS State Shadows, Optional Per-Profile Security, Transactional SQLite Cleanup & a Static Companion Showcase**
 
-Built with Python, PyQt5, and SQLite3, CineVault delivers a modern streaming-style experience directly to the desktop.
+[![Interactive Showcase](https://img.shields.io/badge/WEB_SHOWCASE-abdulqader--alshihabi.github.io/Movie--Organizer-F43F5E?style=for-the-badge&logo=googlechrome&logoColor=white)](https://abdulqader-alshihabi.github.io/Movie-Organizer-Desktop-App/)
+[![Python](https://img.shields.io/badge/Python_3.10%2B-PyQt5_%26_SQLite3-3B82F6?style=for-the-badge&logo=python&logoColor=white)](#desktop--companion-architecture)
+[![UI Engine](https://img.shields.io/badge/6_Qt_Designer_.ui_Forms-QPropertyAnimation-F59E0B?style=for-the-badge)](#qt5-animation--relational-mechanics)
 
----
-
-## Key Features
-
-### Multi-Profile Management (Netflix-Style)
-- **Who's Watching Selection Screen**: Profile selection screen with smooth hover transitions and cinema-style aesthetics.
-- **Interactive Avatar Scaling**: Avatars smoothly expand (`QPropertyAnimation` with cubic easing) and illuminate with a clean border and ambient drop shadow on hover.
-- **Profile Management**: Full CRUD capabilities for profiles—create, edit display name, upload custom profile pictures, or delete profiles (with cascading movie cleanup).
-
-### Flexible and Secure Authentication
-- **Optional Password Protection**: Choose whether to secure individual profiles with a password or keep them open for frictionless access.
-- **SHA-256 Cryptographic Hashing**: Secure password hashing ensures credentials are never stored in plaintext.
-- **Passwordless One-Click Login**: Profiles without passwords open a dedicated confirmation dialog with "Continue watching" to log in instantly.
-- **Dynamic Password Controls**: Add a password to a previously unprotected account, change existing passwords, or remove passwords with one click in the profile editor.
-
-### Interactive Movie Catalog
-- **Carousel & Grid Display**: Browse movies with custom poster artwork, title, genre chips, and star ratings.
-- **Interactive Card Hover and Lift**: Hovering over a movie card elevates it with an accent border, deep drop shadow, and a smooth play overlay.
-- **Selection State**: Clicking a movie highlights it with a focused outline and displays detailed metadata in the inspection panel.
-- **Full Movie CRUD**: Add, edit, or delete movies with real-time collection updates.
-
-### Real-Time Search, Filtering, and Sorting
-- **Instant Search**: Search movies by title with real-time feedback.
-- **Dynamic Multi-Genre Filter**: Automatically extracts unique genres from your collection into a dropdown filter.
-- **Multi-Parameter Sorting**:
-  - Title (A-Z)
-  - Year (Newest first / Oldest first)
-  - Rating (Highest first / Lowest first)
+[Launch Web Showcase](https://abdulqader-alshihabi.github.io/Movie-Organizer-Desktop-App/) &nbsp;|&nbsp; [Desktop Problems Solved](#desktop--data-engineering-problems-solved) &nbsp;|&nbsp; [Architecture](#desktop--companion-architecture) &nbsp;|&nbsp; [Qt Mechanics & Schema](#qt5-animation--relational-mechanics) &nbsp;|&nbsp; [Extensibility](#extensibility-paths)
 
 ---
 
-## Tech Stack and Architecture
-
-| Layer | Technology | Purpose |
+| System Dimension | Verified Implementation | Engineering Highlight |
 | :--- | :--- | :--- |
-| **Language** | Python 3 | Core application logic and data processing |
-| **GUI Framework** | PyQt5 (Qt Designer) | Native desktop UI, animations, and event handling |
-| **Styling** | Qt Style Sheets (QSS) | Custom dark-theme styling inspired by streaming services |
-| **Database** | SQLite3 | Local embedded relational database |
-| **Security** | `hashlib` (SHA-256) | Password hashing and validation |
+| **Desktop Runtime** | `Python 3`, **`PyQt5 >= 5.15.0`**, **`SQLite3` (`movies.db`)** | Native Qt event-loop UI (`818`-line `movie_organizer.py` — **zero Flask** dependency) |
+| **UI Form Layer** | `6` Qt Designer `.ui` XML templates (`PyQt5.uic.loadUi`) | Dark cinema QSS styling across profile picker, password prompts & carousel |
+| **Profile Auth & Safety** | `AuthManager` (`hashlib.sha256`), `EditProfileDialog` | Optional 1-click family access OR password lock + rollback-safe user deletion |
+| **Custom Qt Cards** | `ClickableProfileCard`, `ClickableMovieCard` (`pyqtSignal`) | Fixed `150x150` anti-jitter container + Netflix-red hover & gold focus shadows |
+| **Companion Web Site** | `presentation/` (`index.html`, `style.css`, `script.js`, `QRCode.png`) | Interactive HTML5 catalog showcase, ratings filter & project `presentation.pptx` |
 
-### Architecture Highlights
-- **Decoupled Architecture**: Business logic (`AuthManager`, `DatabaseManager`) is decoupled from presentation widgets (`ProfileSelectionDialog`, `MovieCarousel`).
-- **Declarative Qt UI Files**: UI layouts designed in Qt Designer (`.ui` files) loaded dynamically via `PyQt5.uic`, allowing seamless design iteration.
-- **Hardware-Accelerated Effects**: Leveraged `QGraphicsDropShadowEffect` and `QPropertyAnimation` for smooth 60fps card hover animations without layout reflow jitter.
+</div>
 
 ---
 
-## Project Structure
+## Visual Catalog Highlights (`movie_posters/` & `presentation/QRCode.png`)
 
-```
-Movie-Organizer-Desktop-App/
-├── movie_organizer.py      # Main application controller and GUI classes
-├── db..py                  # Database schema initialization script
-├── movies.db               # SQLite database file
-├── requirements.txt        # Python dependency declarations
-├── README.md               # Project documentation
-│
-├── *.ui                    # Qt Designer declarative UI templates
-│   ├── welcome.ui          # Netflix-style profile selector screen
-│   ├── movie_organizer.ui  # Main catalog and carousel window
-│   ├── register.ui         # Profile registration and edit dialog
-│   ├── password_entry.ui   # Password unlock dialog
-│   ├── confirm_login.ui    # Passwordless Continue watching dialog
-│   └── add_movie.ui        # Movie creation and editing dialog
-│
-├── movie_posters/          # Sample movie poster images
-├── users/                  # User avatar images
-└── presentation/           # Interactive web-based presentation viewer
-    ├── index.html
-    ├── style.css
-    ├── script.js
-    └── presentation.pptx
-```
+<div align="center">
+  <img src="movie_posters/interstellar.jpg" alt="Interstellar Poster" width="120" />
+  &nbsp;&nbsp;
+  <img src="movie_posters/inception.jpg" alt="Inception Poster" width="120" />
+  &nbsp;&nbsp;
+  <img src="movie_posters/oppenheimer.jpg" alt="Oppenheimer Poster" width="120" />
+  &nbsp;&nbsp;
+  <img src="movie_posters/breakingbad.jpg" alt="Breaking Bad Poster" width="120" />
+  &nbsp;&nbsp;
+  <img src="movie_posters/joker.jpg" alt="Joker Poster" width="120" />
+  &nbsp;&nbsp;
+  <img src="movie_posters/thewolfofstreet.jpg" alt="The Wolf of Wall Street Poster" width="120" />
+</div>
 
 ---
 
-## Database Schema
+## Desktop & Data Engineering Problems Solved
 
-The SQLite relational database maintains referential integrity between users and their personal movie libraries:
+Building a fluid Netflix-style multi-user desktop organizer in Python & PyQt5 surfaces four subtle UI and database challenges: animating card avatars directly inside Qt grid layouts causes jitter across neighboring cards, households need both open 1-click family profiles and locked personal profiles, SQLite without enforced `PRAGMA foreign_keys` leaves orphaned movie rows on user deletion, and compound genres (`Sci-Fi - Drama - Adventure`) break exact SQL filters.
 
-```sql
-CREATE TABLE users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    password TEXT DEFAULT '',
-    fullname TEXT NOT NULL,
-    email TEXT UNIQUE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    profile_pic TEXT
-);
+<div align="center">
+  <img src="assets/diagrams/diagram-1-problems-solved.png" alt="Four PyQt5 Hover Jitter, Profile Auth, SQLite Cleanup and Multi-Genre Problems Solved" width="100%" />
+</div>
 
-CREATE TABLE movies (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title TEXT,
-    genre TEXT,
-    year INTEGER,
-    rating REAL,
-    poster TEXT,
-    user_id INTEGER,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-);
-```
+1. **Zero-Jitter Qt Hover Animations (`ClickableProfileCard`):** Wraps the animated `avatarBox` (`130x130 -> 144x144`, `QPropertyAnimation` with `QEasingCurve.OutCubic`, `160ms`) inside a fixed **`150x150` `picContainer`** alongside a `QStackedLayout(StackAll)` floating edit overlay (`editOverlay`)—guaranteeing neighbor cards inside the 4-column `profileGrid` never shift by a single pixel on hover.
+2. **Dual 1-Click & Password-Protected Profiles (`AuthManager`):** Supports frictionless open family access (`login_without_password` storing `""`) alongside password-protected collections (`PasswordEntryDialog` with `hashlib.sha256`) and dynamic password stripping via `EditProfileDialog`.
+3. **Explicit Transactional Cascade (`AuthManager.delete_user`):** Because stock SQLite leaves `PRAGMA foreign_keys = 0`, deletion runs explicitly inside a `commit()/rollback()` transaction (`DELETE FROM movies WHERE user_id=?` -> `DELETE FROM users WHERE id=?`)—preventing orphaned records.
+4. **Multi-Genre Parsing & Interactive Web Companion (`get_unique_genres()`, `presentation/`):** Parses compound `' - '` delimited genres for real-time `LIKE` search and 5-way sorting (`Title`, `Year Newest/Oldest`, `Rating High/Low`), paired with a pure HTML5/CSS3/ES6 static web showcase for browsers.
 
 ---
 
-## Getting Started
+## Desktop & Companion Architecture
 
-### Prerequisites
-- Python 3.8 or higher installed on your system.
-- Git installed.
+> [!NOTE]
+> **Architecture Stack Transparency:** Despite the historical workspace directory name (`Movie_mange_by_flask`), **Flask is NOT used anywhere** in this repository—the desktop client runs purely on **Python 3 + PyQt5 + SQLite3**, paired with a static **HTML5/CSS3/JS** GitHub Pages showcase in `presentation/`.
 
-### Installation
-
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/Abdulqader-Alshihabi/Movie-Organizer-Desktop-App.git
-   cd Movie-Organizer-Desktop-App
-   ```
-
-2. **Create and Activate a Virtual Environment** (Recommended):
-   ```bash
-   # Windows
-   python -m venv venv
-   .\venv\Scripts\activate
-
-   # macOS / Linux
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
-
-3. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Launch the Application**:
-   ```bash
-   python movie_organizer.py
-   ```
+<div align="center">
+  <img src="assets/diagrams/diagram-2-desktop-architecture.png" alt="Desktop Architecture: 6 Qt Designer XML Views, Python PyQt5 Controllers, SQLite3 movies.db and Static HTML5 Showcase" width="100%" />
+</div>
 
 ---
 
-## Engineering Highlights and Design Decisions
+## Qt5 Animation & Relational Mechanics
 
-1. **Anti-Jitter Geometry Animation**:
-   Profile avatars scale smoothly using a fixed-dimension bounding container (`picContainer`) enclosing an inner animated frame (`avatarBox`). This guarantees that expanding an avatar on hover never shifts neighboring grid items.
+<div align="center">
+  <img src="assets/diagrams/diagram-3-qt-ui-mechanics.png" alt="Qt5 Custom Signals, unpolish/polish QSS States, and Verified SQLite Schema" width="100%" />
+</div>
 
-2. **Non-Blocking Modal Windows**:
-   Dialog workflows (Profile Selection, Authentication, Movie Management) properly manage Qt event loop lifecycles, ensuring smooth transitions without orphaned windows or memory leaks.
-
-3. **Graceful Database Constraint Handling**:
-   Implemented support for optional passwords while preserving backward compatibility with existing SQLite schema constraints using empty string hashes and robust `NOT NULL` fallback checks.
-
-4. **Layered Dynamic CSS State Management**:
-   Applied Qt dynamic properties (`[selected="true"]`, `[hovered="true"]`) combined with `unpolish()` / `polish()` calls to dynamically update widget stylesheets without resetting entire window hierarchies.
+- **Dynamic QSS Property Re-Evaluation:** `ClickableMovieCard` (`155x235`) and `ClickableProfileCard` mutate dynamic widget properties (`[hovered]`, `[selected="true"]`) and invoke Qt's `style().unpolish()` / `style().polish()` cycle alongside `QGraphicsDropShadowEffect` to transition instantaneously between dark idle borders, crimson hover highlights, and gold active selection halos.
+- **Looping Multi-Session Architecture (`main()`):** A top-level session state loop switches cleanly between `ProfileSelectionDialog.exec_()` and `MovieCarousel` so signing out returns smoothly to profile selection with zero orphan windows.
+- **Database Reality (`db..py` & `movies.db`):** `users` (`id`, `password`, `fullname`, `email`, `created_at`, `profile_pic`, `remember_token`) links one-to-many with `movies` (`id`, `title`, `genre`, `year`, `rating`, `poster`, `user_id`).
 
 ---
 
-## Interactive Web Presentation
+## Extensibility Paths
 
-An interactive browser-based presentation is included in the `presentation/` directory:
-- **Live Presentation Demo**: [https://abdulqader-alshihabi.github.io/Movie-Organizer-Desktop-App/](https://abdulqader-alshihabi.github.io/Movie-Organizer-Desktop-App/)
+<div align="center">
+  <img src="assets/diagrams/diagram-4-extensibility-seams.png" alt="Four Modular Extension Seams Across Qt Designer UI, AuthManager, Async Posters and Web Showcase" width="100%" />
+</div>
 
----
+- **Runtime Dialog Extension:** `EditProfileDialog` demonstrates form reuse by loading `register.ui` via `PyQt5.uic.loadUi` and injecting `removePassBtn` / `deleteBtn` programmatically at runtime.
+- **Auth & Media Upgrade Paths:** Swap `AuthManager.hash_password()` cleanly from SHA-256 to salted `argon2`/`bcrypt`, enable `PRAGMA foreign_keys = ON`, or attach a `QThread` TMDB poster fetcher directly into `movies.poster`.
 
-## License
+<div align="center">
+  <img src="presentation/QRCode.png" alt="QR Code Linking to CineVault Interactive Web Presentation" width="130" />
+  <p><em>Scan or visit the live interactive web presentation.</em></p>
+</div>
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+<div align="center">
 
----
+[Open Web Showcase](https://abdulqader-alshihabi.github.io/Movie-Organizer-Desktop-App/) &nbsp;|&nbsp; [Portfolio](https://abdulqader-alshihabi.github.io/) &nbsp;|&nbsp; Built by **Abdulqader Alshihabi**
 
-## Author
-
-**Abdulqader Alshihabi**  
-- GitHub: [@Abdulqader-Alshihabi](https://github.com/Abdulqader-Alshihabi)  
-- Email: [abdulqader.moh.2003@gmail.com](mailto:abdulqader.moh.2003@gmail.com)  
-- Portfolio: [https://abdulqader-alshihabi.github.io/](https://abdulqader-alshihabi.github.io/)
+</div>
