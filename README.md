@@ -96,6 +96,6 @@ Building a fluid Netflix-style multi-user desktop organizer in Python & PyQt5 su
 
 <div align="center">
 
-[Open Web Showcase](https://abdulqader-alshihabi.github.io/Movie-Organizer-Desktop-App/) &nbsp;|&nbsp; [Portfolio](https://abdulqader-alshihabi.github.io/) &nbsp;|&nbsp; Built by **Abdulqader Alshihabi**
+[Open Web Showcase](https://abdulqader-alshihabi.github.io/Movie-Organizer-Desktop-App/) &nbsp;|&nbsp; [Portfolio](https://abdulqader-alshihabi.github.io/) &nbsp;|&nbsp; [LinkedIn](https://www.linkedin.com/in/abdulqader-alshihabi-859b19260/) &nbsp;|&nbsp; Built by **Abdulqader Alshihabi**
 
 </div>
