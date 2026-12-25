@@ -77,6 +77,7 @@ Building a fluid Netflix-style multi-user desktop organizer in Python & PyQt5 su
 - **Dynamic QSS Property Re-Evaluation:** `ClickableMovieCard` (`155x235`) and `ClickableProfileCard` mutate dynamic widget properties (`[hovered]`, `[selected="true"]`) and invoke Qt's `style().unpolish()` / `style().polish()` cycle alongside `QGraphicsDropShadowEffect` to transition instantaneously between dark idle borders, crimson hover highlights, and gold active selection halos.
 - **Looping Multi-Session Architecture (`main()`):** A top-level session state loop switches cleanly between `ProfileSelectionDialog.exec_()` and `MovieCarousel` so signing out returns smoothly to profile selection with zero orphan windows.
 - **Database Reality (`db..py` & `movies.db`):** `users` (`id`, `password`, `fullname`, `email`, `created_at`, `profile_pic`, `remember_token`) links one-to-many with `movies` (`id`, `title`, `genre`, `year`, `rating`, `poster`, `user_id`).
+- **Demo Data:** `movies.db` contains fictional demo accounts created for a university project.
 
 ---
 
